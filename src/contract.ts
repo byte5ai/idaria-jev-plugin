@@ -1,5 +1,5 @@
 /**
- * The `decisionModel@1` contract of `@omadia/plugin-api` (>= 1.53.0 for
+ * The `decisionModel@1` contract of `@idaria/plugin-api` (>= 1.53.0 for
  * `decideAll`; 1.52.0 hosts simply never call it),
  * mirrored structurally so the plugin needs no runtime import from the host.
  * Keep in sync with `middleware/packages/plugin-api/src/decisionModel.ts`.

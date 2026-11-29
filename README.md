@@ -1,8 +1,8 @@
-# @omadia/decision-jev
+# @idaria/decision-jev
 
-[TypeSafe AI's Jev](https://typesafe.ai) as the omadia **decision model** (`decisionModel@1`).
+[TypeSafe AI's Jev](https://typesafe.ai) as the idaria **decision model** (`decisionModel@1`).
 
-Jev is a "System One" model: it does not write text. It returns a typed decision with a calibrated confidence, and it evaluates every question of a request in parallel. Installed in omadia, it decides every chat message **before any language-model call**, in a single request:
+Jev is a "System One" model: it does not write text. It returns a typed decision with a calibrated confidence, and it evaluates every question of a request in parallel. Installed in idaria, it decides every chat message **before any language-model call**, in a single request:
 
 1. **Gate.** Does the message need a language model? If yes, it goes straight to the agent with a simple/complex hint, and the fast path makes no model call at all.
 2. **Source.** If no, which data source answers it? That can be any read tool the agent offers: a plugin tool, an API-backed tool, or an MCP tool its server marks read-only.
@@ -13,9 +13,9 @@ Jev also decides which recalled notes are relevant, whether a turn is worth reme
 
 If Jev fails, times out or is unsure, the fast path falls back to its usual model check, so the plugin can only save model calls, never lose answers. In the web chat, a badge on each answer shows what Jev decided.
 
-Requires omadia with `@omadia/plugin-api` >= 1.78.0 and `@omadia/fast-path` >= 0.3.0 for the one-request gate.
+Requires idaria with `@idaria/plugin-api` >= 1.78.0 and `@idaria/fast-path` >= 0.7.0 for the one-request gate.
 
-**A model plugin (kind `model`, since 0.3.0).** Jev is a model: the plugin holds the TypeSafe credentials and is the only plugin that talks to the TypeSafe API (`api.typesafe.ai`, or the host of the gateway set as base URL). Every other plugin reaches models only through omadia's model gateway (spec 2042 §5.10). Up to 0.2.x the plugin was of the retired kind `extension`.
+**A model plugin (kind `model`, since 0.3.0).** Jev is a model: the plugin holds the TypeSafe credentials and is the only plugin that talks to the TypeSafe API (`api.typesafe.ai`, or the host of the gateway set as base URL). Every other plugin reaches models only through idaria's model gateway (spec 2042 §5.10). Up to 0.2.x the plugin was of the retired kind `extension`.
 
 ## Setup
 
@@ -44,7 +44,7 @@ Jev receives the chat message **after** the Privacy Shield has masked it (when o
 ```bash
 npm install
 npm run typecheck && npm test
-npm run build && npm run package   # → out/omadia-decision-jev-<version>.zip
+npm run build && npm run package   # → out/idaria-decision-jev-<version>.zip
 ```
 
 The version lives in `package.json` **and** `manifest.yaml`, and the Hub reads the manifest. `npm run package` refuses to build when the two differ.
