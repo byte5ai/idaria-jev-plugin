@@ -1,9 +1,9 @@
 schema_version: "1"
 
 identity:
-  id: "@omadia/decision-jev"
+  id: "@idaria/decision-jev"
   name: "Jev Decision Model (TypeSafe AI)"
-  version: "0.3.0"
+  version: "0.4.0"
   # Spec 2042 §5.10: a model plugin. Only model plugins hold model
   # credentials and talk to model APIs, and only the kernel calls them.
   kind: "model"
@@ -13,8 +13,8 @@ identity:
     de: "Entscheidet jede Chat-Nachricht vor jedem Sprachmodell-Aufruf, mit Jev von TypeSafe AI: Braucht sie überhaupt ein Modell, oder beantwortet sie eine Datenquelle (Plugin-, API- oder MCP-Tool) — und passt eine gelernte Abfrage unverändert? Einfache Abfragen laufen dann ohne Modell; alles andere geht direkt an den Agenten. Schneller und günstiger als die Modellprüfung des Schnellpfads; bei jedem Fehler übernimmt diese."
   authors:
     - name: "byte5 GmbH"
-      email: "info@omadia.ai"
-      url: "https://omadia.ai"
+      email: "info@idaria.ai"
+      url: "https://idaria.ai"
   license: "MIT"
   categories:
     - "infrastructure"

@@ -3,9 +3,9 @@ import { createJevClient, effectiveModel, fallbackModel, listModels } from './je
 import { createJevDecisionService, PROVIDER_ID } from './service.js';
 
 /**
- * @omadia/decision-jev — TypeSafe Jev as the `decisionModel@1` provider.
+ * @idaria/decision-jev — TypeSafe Jev as the `decisionModel@1` provider.
  *
- * The fast path (`@omadia/fast-path` >= 0.2.0) asks it BEFORE any triage
+ * The fast path (`@idaria/fast-path` >= 0.7.0) asks it BEFORE any triage
  * model call whether a turn needs a language model, which data source answers
  * it, and whether a learned query fits as stored. Without an API key the
  * plugin activates but publishes nothing — the fast path keeps its LLM router.

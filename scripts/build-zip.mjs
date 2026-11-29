@@ -10,7 +10,7 @@
  * ## Archive layout: FLAT, on purpose
  *
  * The archive root holds `manifest.yaml`, `package.json` and `dist/` directly —
- * no wrapping directory, the same shape the other omadia connectors publish.
+ * no wrapping directory, the same shape the other idaria connectors publish.
  */
 
 import { spawnSync } from 'node:child_process';
