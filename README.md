@@ -9,7 +9,7 @@ Jev is a "System One" model: it does not write text. It returns a typed decision
 3. **Direct plan.** Does a learned query fit, and which part of the message fills its placeholders (a customer name, an e-mail)? If so, it runs without any model call. This only happens while a Privacy Shield runs, and only for messages without numbers.
 4. **Plan needed?** The plan-runner takes Jev's answer instead of asking a model of its own.
 
-Jev also decides which recalled notes are relevant, whether a turn is worth remembering, and, in the fact check, whether the evidence supports a claim. In every case the language model takes over when Jev is unsure or fails.
+Jev also decides which recalled notes are relevant, whether a turn is worth remembering, and, in the fact check, whether the excerpts support a claim. In every case the language model takes over when Jev is unsure or fails.
 
 If Jev fails, times out or is unsure, the fast lane falls back to its usual model check, so the plugin can only save model calls, never lose answers. In the web chat, a badge on each answer shows what Jev decided.
 
@@ -47,7 +47,7 @@ npm run typecheck && npm test
 npm run build && npm run package   # → out/idaria-decision-jev-<version>.zip
 ```
 
-The version lives in `package.json` **and** `manifest.yaml`, and the Hub reads the manifest. `npm run package` refuses to build when the two differ.
+The version lives in `package.json` **and** `manifest.yaml`, and the idaria Hub reads the manifest. `npm run package` refuses to build when the two differ.
 
 ## License
 
