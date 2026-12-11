@@ -6,7 +6,7 @@ import { JevError, type JevClient } from './jevClient.js';
  * per-turn caller needs:
  *
  *   - task filter (`jev_tasks`): a task Jev should not answer is refused at
- *     once, so the fast path takes its LLM path — the rollout lever;
+ *     once, so the fast lane takes its model path — the rollout lever;
  *   - circuit breaker: after {@link BREAKER_FAILURES} consecutive failures,
  *     or a 429 (for its `retry-after`), calls are refused for a cool-down
  *     instead of costing every turn a timeout;
@@ -17,7 +17,7 @@ import { JevError, type JevClient } from './jevClient.js';
 export const PROVIDER_ID = 'jev';
 export const BREAKER_FAILURES = 3;
 export const BREAKER_COOLDOWN_MS = 30_000;
-/** every fast-path task (`fast-path.gate`, `.source`, `.direct-plan`) */
+/** every fast-lane task (`fast-path.gate`, `.source`, `.direct-plan`) */
 export const ALL_TASKS = 'all';
 
 export interface JevServiceDeps {

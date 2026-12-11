@@ -11,7 +11,7 @@
       "default": "./dist/index.js"
     }
   },
-  "description": "TypeSafe Jev as the idaria decision model (decisionModel@1): the fast path decides model yes/no, the data source and learned queries before any language-model call.",
+  "description": "TypeSafe Jev as the idaria decision model (decisionModel@1): the fast lane decides model yes/no, the data source and learned queries before any language-model call.",
   "license": "MIT",
   "scripts": {
     "build": "tsc",

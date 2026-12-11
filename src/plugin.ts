@@ -5,15 +5,15 @@ import { createJevDecisionService, PROVIDER_ID } from './service.js';
 /**
  * @idaria/decision-jev — TypeSafe Jev as the `decisionModel@1` provider.
  *
- * The fast path (`@idaria/fast-path` >= 0.7.0) asks it BEFORE any triage
+ * The fast lane (`@idaria/fast-path` >= 0.7.0) asks it BEFORE any triage
  * model call whether a turn needs a language model, which data source answers
  * it, and whether a learned query fits as stored. Without an API key the
- * plugin activates but publishes nothing — the fast path keeps its LLM router.
+ * plugin activates but publishes nothing — the fast lane keeps its model router.
  */
 
 export const DEFAULT_BASE_URL = 'https://api.typesafe.ai';
 export const DEFAULT_MODEL = 'jev-1.14.0';
-/** below the fast path's 2 s decision deadline */
+/** below the fast lane's 2 s decision deadline */
 export const DEFAULT_TIMEOUT_MS = 1500;
 
 export interface JevPluginHandle {
@@ -32,7 +32,7 @@ function text(raw: unknown, fallback: string): string {
 export async function activate(ctx: JevPluginContext): Promise<JevPluginHandle> {
   const apiKey = (await ctx.secrets.get('jev_api_key'))?.trim() ?? '';
   if (apiKey.length === 0) {
-    ctx.log('[decision-jev] no jev_api_key in the vault — active, but no decision model published (fast path keeps its LLM router)');
+    ctx.log('[decision-jev] no jev_api_key in the vault — active, but no decision model published (fast lane keeps its model router)');
     return { close: () => Promise.resolve() };
   }
   const baseUrl = text(ctx.config.get<unknown>('jev_base_url'), DEFAULT_BASE_URL);

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-zip.mjs — stage the built connector into an uploadable ZIP.
+ * build-zip.mjs — stage the built plugin into an uploadable ZIP.
  *
  *     npm run package                      # → out/<id>-<version>.zip
  *
@@ -10,7 +10,7 @@
  * ## Archive layout: FLAT, on purpose
  *
  * The archive root holds `manifest.yaml`, `package.json` and `dist/` directly —
- * no wrapping directory, the same shape the other idaria connectors publish.
+ * no wrapping directory, the same shape the other idaria plugins publish.
  */
 
 import { spawnSync } from 'node:child_process';
