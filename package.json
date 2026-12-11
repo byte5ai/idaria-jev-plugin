@@ -1,6 +1,6 @@
 {
   "name": "@idaria/decision-jev",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "main": "dist/index.js",
@@ -11,7 +11,7 @@
       "default": "./dist/index.js"
     }
   },
-  "description": "TypeSafe Jev as the idaria decision model (decisionModel@1): the fast path decides model yes/no, the data source and learned queries before any language-model call.",
+  "description": "TypeSafe Jev as the idaria decision model (decisionModel@1): the fast lane decides model yes/no, the data source and learned queries before any language-model call.",
   "license": "MIT",
   "scripts": {
     "build": "tsc",
@@ -21,7 +21,7 @@
     "test": "node scripts/test.mjs"
   },
   "peerDependencies": {
-    "@idaria/plugin-api": ">=1.52.0"
+    "@idaria/plugin-api": ">=2.0.0"
   },
   "devDependencies": {
     "@types/node": "^25.6.0",
