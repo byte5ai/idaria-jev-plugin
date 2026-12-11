@@ -17,7 +17,7 @@ import { JevError, type JevClient } from './jevClient.js';
 export const PROVIDER_ID = 'jev';
 export const BREAKER_FAILURES = 3;
 export const BREAKER_COOLDOWN_MS = 30_000;
-/** every fast-lane task (`fast-path.gate`, `.source`, `.direct-plan`) */
+/** every fast-lane task (`fast-lane.gate`, `.source`, `.direct-plan`) */
 export const ALL_TASKS = 'all';
 
 export interface JevServiceDeps {
@@ -28,12 +28,26 @@ export interface JevServiceDeps {
   now?: () => number;
 }
 
+/**
+ * Task ids the kernel renamed with core 2.0. A `jev_tasks` value stored before
+ * the update still lists the old ids; it is read as the new ones, so an
+ * administrator's selection keeps working without a new save.
+ */
+const RENAMED_TASKS: Readonly<Record<string, string>> = {
+  'fast-path.turn-gate': 'fast-lane.turn-gate',
+  'fast-path.gate': 'fast-lane.gate',
+  'fast-path.source': 'fast-lane.source',
+  'fast-path.direct-plan': 'fast-lane.direct-plan',
+  'verifier.evidence-judge': 'fact-check.evidence-judge',
+};
+
 /** The task filter of `jev_tasks`; empty or `all` → every task. */
 export function parseTasks(raw: string | undefined): (task: string) => boolean {
   const list = (raw ?? '')
     .split(',')
     .map((t) => t.trim())
-    .filter((t) => t.length > 0);
+    .filter((t) => t.length > 0)
+    .map((t) => RENAMED_TASKS[t] ?? t);
   if (list.length === 0 || list.includes(ALL_TASKS)) return () => true;
   const set = new Set(list);
   return (task) => set.has(task);

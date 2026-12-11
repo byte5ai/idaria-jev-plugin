@@ -13,7 +13,7 @@ Jev also decides which recalled notes are relevant, whether a turn is worth reme
 
 If Jev fails, times out or is unsure, the fast lane falls back to its usual model check, so the plugin can only save model calls, never lose answers. In the web chat, a badge on each answer shows what Jev decided.
 
-Requires idaria with `@idaria/plugin-api` >= 1.78.0 and `@idaria/fast-path` >= 0.7.0 for the one-request gate.
+Requires idaria with `@idaria/plugin-api` >= 2.0.0 and `@idaria/fast-path` >= 0.8.0 for the one-request gate.
 
 **A model plugin (kind `model`, since 0.3.0).** Jev is a model: the plugin holds the TypeSafe secrets and is the only plugin that talks to the TypeSafe API (`api.typesafe.ai`, or the host of the gateway set as base URL). Every other plugin reaches models only through idaria's model gateway (spec 2042 §5.10). Up to 0.2.x the plugin was of the retired kind `extension`.
 
@@ -25,9 +25,9 @@ Requires idaria with `@idaria/plugin-api` >= 1.78.0 and `@idaria/fast-path` >= 0
 | `jev_base_url` | `https://api.typesafe.ai` | Or a gateway (OpenRouter, LiteLLM, Zuplo), with or without `/v1`. |
 | `jev_model` | `jev-1.14.0` | Pinned on purpose. The fast lane's thresholds are tuned per version. A gateway prefix (`jev/`) is dropped for api.typesafe.ai. |
 | `jev_timeout_ms` | `1500` | Keep it below the fast lane's 2 s deadline. |
-| `jev_tasks` | `all` | `fast-path.turn-gate` (the whole fast-lane gate in one request), `recall.relevance`, `memory.significance`, `verifier.evidence-judge`, `canvas.layout` (table or bar/line/pie chart for planned rows on the canvas), or the older single decisions `fast-path.gate` / `fast-path.source` / `fast-path.direct-plan`. |
+| `jev_tasks` | `all` | `fast-lane.turn-gate` (the whole fast-lane gate in one request), `recall.relevance`, `memory.significance`, `fact-check.evidence-judge`, `canvas.layout` (table or bar/line/pie chart for planned rows on the canvas), or the older single decisions `fast-lane.gate` / `fast-lane.source` / `fast-lane.direct-plan`. |
 
-In the fast lane's settings, `fast_path_decision_model`, `fast_path_decision_direct_plans` and `fast_path_decision_canvas` (the canvas view and layout) switch the use on and off.
+In the fast lane's settings, `fast_lane_decision_model`, `fast_lane_decision_direct_plans` and `fast_lane_decision_canvas` (the canvas view and layout) switch the use on and off.
 
 ## Privacy
 

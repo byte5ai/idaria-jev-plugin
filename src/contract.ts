@@ -1,6 +1,5 @@
 /**
- * The `decisionModel@1` contract of `@idaria/plugin-api` (>= 1.53.0 for
- * `decideAll`; 1.52.0 hosts simply never call it),
+ * The `decisionModel@1` contract of `@idaria/plugin-api` 2.x,
  * mirrored structurally so the plugin needs no runtime import from the host.
  * Keep in sync with `middleware/packages/plugin-api/src/decisionModel.ts`.
  */
@@ -58,7 +57,7 @@ export interface DecisionBatchResult {
 export interface DecisionModelService {
   readonly provider: string;
   choose(req: DecisionChoiceRequest): Promise<DecisionChoiceResult>;
-  /** plugin-api >= 1.53.0: several questions in one round trip */
+  /** several questions in one round trip */
   decideAll?(req: DecisionBatchRequest): Promise<DecisionBatchResult>;
 }
 

@@ -5,7 +5,7 @@ import { createJevDecisionService, PROVIDER_ID } from './service.js';
 /**
  * @idaria/decision-jev — TypeSafe Jev as the `decisionModel@1` provider.
  *
- * The fast lane (`@idaria/fast-path` >= 0.7.0) asks it BEFORE any triage
+ * The fast lane (`@idaria/fast-path` >= 0.8.0) asks it BEFORE any triage
  * model call whether a turn needs a language model, which data source answers
  * it, and whether a learned query fits as stored. Without an API key the
  * plugin activates but publishes nothing — the fast lane keeps its model router.

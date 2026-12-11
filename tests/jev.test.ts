@@ -19,7 +19,7 @@ import { BREAKER_COOLDOWN_MS, BREAKER_FAILURES, createJevDecisionService, parseT
 import type { DecisionChoiceRequest, DecisionModelService } from '../src/contract.js';
 
 const REQ: DecisionChoiceRequest = {
-  task: 'fast-path.gate',
+  task: 'fast-lane.gate',
   instruction: 'Does answering the USER TURN need a language model?',
   input: 'USER TURN: offene Posten von «PERSON_1»',
   options: [
@@ -165,19 +165,27 @@ describe('decision service — task filter and circuit breaker', () => {
   it('parseTasks: all/empty → everything; a list → only those', () => {
     assert.equal(parseTasks('all')('x'), true);
     assert.equal(parseTasks('')('x'), true);
-    const only = parseTasks('fast-path.gate, fast-path.source');
-    assert.equal(only('fast-path.gate'), true);
-    assert.equal(only('fast-path.direct-plan'), false);
+    const only = parseTasks('fast-lane.gate, fast-lane.source');
+    assert.equal(only('fast-lane.gate'), true);
+    assert.equal(only('fast-lane.direct-plan'), false);
+  });
+
+  it('parseTasks: a stored list with the task ids of core 1.x is read as the new ids', () => {
+    const stored = parseTasks('fast-path.turn-gate, verifier.evidence-judge');
+    assert.equal(stored('fast-lane.turn-gate'), true);
+    assert.equal(stored('fact-check.evidence-judge'), true);
+    assert.equal(stored('fast-path.turn-gate'), false);
+    assert.equal(stored('fast-lane.gate'), false);
   });
 
   it('a task not enabled is refused without a call', async () => {
     let calls = 0;
     const svc = createJevDecisionService({
       client: { choose: async () => (calls++, { choice: 'data', confidence: 0.9 }) },
-      tasks: 'fast-path.gate',
+      tasks: 'fast-lane.gate',
       log: () => {},
     });
-    await assert.rejects(svc.choose({ ...REQ, task: 'fast-path.source' }), /not enabled/);
+    await assert.rejects(svc.choose({ ...REQ, task: 'fast-lane.source' }), /not enabled/);
     assert.equal(calls, 0);
     assert.equal((await svc.choose(REQ)).choice, 'data');
   });
@@ -229,7 +237,7 @@ describe('decision service — task filter and circuit breaker', () => {
     });
     const out = await svc.choose(REQ);
     assert.deepEqual(out, { choice: 'data', confidence: 0.93, model: 'jev-1.13.0' }, 'no cost on the contract result');
-    assert.match(logs[0] ?? '', /task=fast-path\.gate choice=data conf=0\.93 model=jev-1\.13\.0 cost_usd=0\.000003 ms=\d+/);
+    assert.match(logs[0] ?? '', /task=fast-lane\.gate choice=data conf=0\.93 model=jev-1\.13\.0 cost_usd=0\.000003 ms=\d+/);
     assert.doesNotMatch(logs.join('\n'), /PERSON_1|offene Posten/);
   });
 });
@@ -274,14 +282,14 @@ describe('activation', () => {
   const settle = (): Promise<void> => new Promise((r) => setTimeout(r, 10));
 
   it('with a key: publishes decisionModel with provider jev; the key is never logged', async () => {
-    const c = ctx('secret-key-123', { jev_tasks: 'fast-path.gate' });
+    const c = ctx('secret-key-123', { jev_tasks: 'fast-lane.gate' });
     await withModels(['jev-latest', 'jev-1.14.0'], async () => {
       await activate(c.ctx);
       await settle();
     });
     assert.equal(c.provided[0]?.name, 'decisionModel');
     assert.equal((c.provided[0]?.impl as DecisionModelService).provider, 'jev');
-    assert.match(c.logs[0] ?? '', /model=jev-1\.14\.0 .* tasks=fast-path\.gate/);
+    assert.match(c.logs[0] ?? '', /model=jev-1\.14\.0 .* tasks=fast-lane\.gate/);
     assert.ok(c.logs.some((m) => m.includes('model jev-1.14.0 available')));
     assert.doesNotMatch(c.logs.join('\n'), /secret-key-123/);
   });
@@ -325,7 +333,7 @@ describe('activation', () => {
 
 describe('batch (decideAll) — several questions, one request', () => {
   const BATCH = {
-    task: 'fast-path.turn-gate',
+    task: 'fast-lane.turn-gate',
     input: 'USER TURN: offene Posten von Carrera',
     questions: {
       data: { kind: 'yesno' as const, instruction: 'Is it one read call?' },
@@ -362,12 +370,12 @@ describe('batch (decideAll) — several questions, one request', () => {
     );
     const client = createJevClient({ baseUrl: 'https://api.typesafe.ai', apiKey: 'k', model: 'jev-latest', timeoutMs: 1000, fetch: f.fetch });
     const logs: string[] = [];
-    const svc = createJevDecisionService({ client, tasks: 'fast-path.turn-gate', log: (m) => logs.push(m) });
+    const svc = createJevDecisionService({ client, tasks: 'fast-lane.turn-gate', log: (m) => logs.push(m) });
     const out = await svc.decideAll?.(BATCH);
     assert.equal(f.calls.length, 1);
     assert.deepEqual(out?.answers['source'], { kind: 'choice', choice: 'tool:odoo_query', confidence: 0.9 });
-    assert.match(logs[0] ?? '', /task=fast-path\.turn-gate questions=2 answers=2 model=jev-1\.14\.0 ms=\d+/);
-    await assert.rejects(createJevDecisionService({ client, tasks: 'fast-path.gate', log: () => {} }).decideAll!(BATCH), /not enabled/);
+    assert.match(logs[0] ?? '', /task=fast-lane\.turn-gate questions=2 answers=2 model=jev-1\.14\.0 ms=\d+/);
+    await assert.rejects(createJevDecisionService({ client, tasks: 'fast-lane.gate', log: () => {} }).decideAll!(BATCH), /not enabled/);
   });
 });
 

@@ -3,7 +3,7 @@ schema_version: "1"
 identity:
   id: "@idaria/decision-jev"
   name: "Jev Decision Model (TypeSafe AI)"
-  version: "0.4.0"
+  version: "0.5.0"
   # Spec 2042 §5.10: a model plugin. Only model plugins hold model
   # secrets and talk to model APIs, and only the kernel calls them.
   kind: "model"
@@ -21,7 +21,7 @@ identity:
     - "ml"
 
 compat:
-  core: ">=1.78.0 <2.0"
+  core: ">=2.0 <3.0"
   node: ">=20"
 
 lifecycle:
@@ -74,8 +74,8 @@ setup:
         en: "Decisions Jev makes"
         de: "Entscheidungen durch Jev"
       help:
-        en: "Comma-separated: fast-path.turn-gate (every fast-lane decision of a turn in ONE request — model yes/no, simple/complex, plan needed, data source, learned query with its values), recall.relevance, memory.significance, verifier.evidence-judge, canvas.layout (table or bar/line/pie chart for planned rows on the canvas), the older single decisions fast-path.gate / fast-path.source / fast-path.direct-plan, or all. Default: all"
-        de: "Kommagetrennt: fast-path.turn-gate (alle Schnellspur-Entscheidungen eines Turns in EINER Anfrage — Modell ja/nein, einfach/komplex, Plan nötig, Datenquelle, gelernte Abfrage samt Werten), recall.relevance, memory.significance, verifier.evidence-judge, canvas.layout (Tabelle oder Balken-/Linien-/Kreisdiagramm für geplante Zeilen auf dem Canvas), die älteren Einzelentscheidungen fast-path.gate / fast-path.source / fast-path.direct-plan oder all. Standard: all"
+        en: "Comma-separated: fast-lane.turn-gate (every fast-lane decision of a turn in ONE request — model yes/no, simple/complex, plan needed, data source, learned query with its values), recall.relevance, memory.significance, fact-check.evidence-judge, canvas.layout (table or bar/line/pie chart for planned rows on the canvas), the older single decisions fast-lane.gate / fast-lane.source / fast-lane.direct-plan, or all. Default: all"
+        de: "Kommagetrennt: fast-lane.turn-gate (alle Schnellspur-Entscheidungen eines Turns in EINER Anfrage — Modell ja/nein, einfach/komplex, Plan nötig, Datenquelle, gelernte Abfrage samt Werten), recall.relevance, memory.significance, fact-check.evidence-judge, canvas.layout (Tabelle oder Balken-/Linien-/Kreisdiagramm für geplante Zeilen auf dem Canvas), die älteren Einzelentscheidungen fast-lane.gate / fast-lane.source / fast-lane.direct-plan oder all. Standard: all"
       required: false
       default: "all"
 
