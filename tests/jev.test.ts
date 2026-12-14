@@ -170,7 +170,7 @@ describe('decision service — task filter and circuit breaker', () => {
     assert.equal(only('fast-lane.direct-plan'), false);
   });
 
-  it('parseTasks: a stored list with the task ids of core 1.x is read as the new ids', () => {
+  it('parseTasks: a stored list with the task ids of kernel 1.x is read as the new ids', () => {
     const stored = parseTasks('fast-path.turn-gate, verifier.evidence-judge');
     assert.equal(stored('fast-lane.turn-gate'), true);
     assert.equal(stored('fact-check.evidence-judge'), true);

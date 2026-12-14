@@ -1,7 +1,7 @@
 /**
  * The `decisionModel@1` contract of `@idaria/plugin-api` 2.x,
  * mirrored structurally so the plugin needs no runtime import from the host.
- * Keep in sync with `middleware/packages/plugin-api/src/decisionModel.ts`.
+ * Keep in sync with `kernel/packages/plugin-api/src/decisionModel.ts`.
  */
 
 /** Service-registry key (bare, unversioned). */

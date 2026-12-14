@@ -29,7 +29,7 @@ export interface JevServiceDeps {
 }
 
 /**
- * Task ids the kernel renamed with core 2.0. A `jev_tasks` value stored before
+ * Task ids the kernel renamed in version 2.0. A `jev_tasks` value stored before
  * the update still lists the old ids; it is read as the new ones, so an
  * administrator's selection keeps working without a new save.
  */
