@@ -12,7 +12,7 @@ import type {
  * One `choice` question per call: the request's input is the `state`, its
  * options become the question's `criteria` (`{ id: description }`). The
  * answer's choice is validated against the requested ids; anything else is
- * an error, so the caller (the fast path) falls back to its LLM router.
+ * an error, so the caller (the fast lane) falls back to its model router.
  */
 
 export const QUESTION_KEY = 'decision';

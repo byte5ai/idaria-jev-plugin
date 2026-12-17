@@ -3,14 +3,14 @@ schema_version: "1"
 identity:
   id: "@idaria/decision-jev"
   name: "Jev Decision Model (TypeSafe AI)"
-  version: "0.4.0"
+  version: "0.5.0"
   # Spec 2042 §5.10: a model plugin. Only model plugins hold model
-  # credentials and talk to model APIs, and only the kernel calls them.
+  # secrets and talk to model APIs, and only the kernel calls them.
   kind: "model"
   domain: "core.decision"
   description:
-    en: "Decides every chat message before any language-model call, with TypeSafe AI's Jev: does it need a model at all, or does one data source (plugin, API or MCP tool) answer it — and does a learned query fit as stored? Simple lookups then run without a model; everything else goes straight to the agent. Faster and cheaper than the model check of the fast path; any failure falls back to it."
-    de: "Entscheidet jede Chat-Nachricht vor jedem Sprachmodell-Aufruf, mit Jev von TypeSafe AI: Braucht sie überhaupt ein Modell, oder beantwortet sie eine Datenquelle (Plugin-, API- oder MCP-Tool) — und passt eine gelernte Abfrage unverändert? Einfache Abfragen laufen dann ohne Modell; alles andere geht direkt an den Agenten. Schneller und günstiger als die Modellprüfung des Schnellpfads; bei jedem Fehler übernimmt diese."
+    en: "Decides every chat message before any language-model call, with TypeSafe AI's Jev: does it need a model at all, or does one data source (plugin, API or MCP tool) answer it — and does a learned query fit as stored? Simple lookups then run without a model; everything else goes straight to the agent. Faster and cheaper than the model check of the fast lane; any failure falls back to it."
+    de: "Entscheidet jede Chat-Nachricht vor jedem Sprachmodell-Aufruf, mit Jev von TypeSafe AI: Braucht sie überhaupt ein Modell, oder beantwortet sie eine Datenquelle (Plugin-, API- oder MCP-Tool) — und passt eine gelernte Abfrage unverändert? Einfache Abfragen laufen dann ohne Modell; alles andere geht direkt an den Agenten. Schneller und günstiger als die Modellprüfung der Schnellspur; bei jedem Fehler übernimmt diese."
   authors:
     - name: "byte5 GmbH"
       email: "info@idaria.ai"
@@ -21,7 +21,7 @@ identity:
     - "ml"
 
 compat:
-  core: ">=1.78.0 <2.0"
+  core: ">=2.0 <3.0"
   node: ">=20"
 
 lifecycle:
@@ -35,8 +35,8 @@ setup:
         en: "TypeSafe API key"
         de: "TypeSafe-API-Key"
       help:
-        en: "API key of your TypeSafe account (or of the gateway set as base URL). Stored in the vault. Without a key the plugin stays active but decides nothing — the fast path keeps its model check. PRIVACY: the chat message goes to TypeSafe, after the Privacy Shield masked it when one runs; never tool results or rows."
-        de: "API-Key Ihres TypeSafe-Kontos (oder des als Basis-URL gesetzten Gateways). Liegt im Vault. Ohne Key bleibt das Plugin aktiv, entscheidet aber nichts — der Schnellpfad behält seine Modellprüfung. DATENSCHUTZ: Die Chat-Nachricht geht an TypeSafe, maskiert durch den Privacy Shield, sofern er läuft; nie Tool-Ergebnisse oder Datenzeilen."
+        en: "API key of your TypeSafe account (or of the gateway set as base URL). Stored in the vault. Without a key the plugin stays active but decides nothing — the fast lane keeps its model check. PRIVACY: the chat message goes to TypeSafe, after the Privacy Shield masked it when one runs; never tool results or rows."
+        de: "API-Key Ihres TypeSafe-Kontos (oder des als Basis-URL gesetzten Gateways). Liegt im Vault. Ohne Key bleibt das Plugin aktiv, entscheidet aber nichts — die Schnellspur behält ihre Modellprüfung. DATENSCHUTZ: Die Chat-Nachricht geht an TypeSafe, maskiert durch den Privacy Shield, sofern er läuft; nie Tool-Ergebnisse oder Datenzeilen."
       required: false
     - key: "jev_base_url"
       type: "string"
@@ -54,8 +54,8 @@ setup:
         en: "Jev model"
         de: "Jev-Modell"
       help:
-        en: "Pinned model version as TypeSafe names it (jev-1.14.0, jev-1.13.0, or the moving alias jev-latest). A gateway prefix like jev/ is dropped for api.typesafe.ai. The fast path's confidence thresholds are tuned per version, so change it deliberately. Default: jev-1.14.0"
-        de: "Fest gepinnte Modellversion in TypeSafes Schreibweise (jev-1.14.0, jev-1.13.0 oder der wandernde Alias jev-latest). Ein Gateway-Präfix wie jev/ entfällt für api.typesafe.ai. Die Konfidenz-Schwellen des Schnellpfads gelten pro Version — bewusst ändern. Standard: jev-1.14.0"
+        en: "Pinned model version as TypeSafe names it (jev-1.14.0, jev-1.13.0, or the moving alias jev-latest). A gateway prefix like jev/ is dropped for api.typesafe.ai. The fast lane's confidence thresholds are tuned per version, so change it deliberately. Default: jev-1.14.0"
+        de: "Fest gepinnte Modellversion in TypeSafes Schreibweise (jev-1.14.0, jev-1.13.0 oder der wandernde Alias jev-latest). Ein Gateway-Präfix wie jev/ entfällt für api.typesafe.ai. Die Konfidenz-Schwellen der Schnellspur gelten pro Version — bewusst ändern. Standard: jev-1.14.0"
       required: false
       default: "jev-1.14.0"
     - key: "jev_timeout_ms"
@@ -64,8 +64,8 @@ setup:
         en: "Timeout (ms)"
         de: "Timeout (ms)"
       help:
-        en: "Per decision. Past it the fast path uses its model check. Keep it below 2000 (the fast path's own deadline). Default: 1500"
-        de: "Pro Entscheidung. Danach nutzt der Schnellpfad seine Modellprüfung. Unter 2000 halten (eigene Frist des Schnellpfads). Standard: 1500"
+        en: "Per decision. Past it the fast lane uses its model check. Keep it below 2000 (the fast lane's own deadline). Default: 1500"
+        de: "Pro Entscheidung. Danach nutzt die Schnellspur ihre Modellprüfung. Unter 2000 halten (eigene Frist der Schnellspur). Standard: 1500"
       required: false
       default: 1500
     - key: "jev_tasks"
@@ -74,8 +74,8 @@ setup:
         en: "Decisions Jev makes"
         de: "Entscheidungen durch Jev"
       help:
-        en: "Comma-separated: fast-path.turn-gate (every fast-path decision of a turn in ONE request — model yes/no, simple/complex, plan needed, data source, learned query with its values), recall.relevance, memory.significance, verifier.evidence-judge, canvas.layout (table or bar/line/pie chart for planned rows on the canvas), the older single decisions fast-path.gate / fast-path.source / fast-path.direct-plan, or all. Default: all"
-        de: "Kommagetrennt: fast-path.turn-gate (alle Schnellpfad-Entscheidungen eines Turns in EINER Anfrage — Modell ja/nein, einfach/komplex, Plan nötig, Datenquelle, gelernte Abfrage samt Werten), recall.relevance, memory.significance, verifier.evidence-judge, canvas.layout (Tabelle oder Balken-/Linien-/Kreisdiagramm für geplante Zeilen auf dem Canvas), die älteren Einzelentscheidungen fast-path.gate / fast-path.source / fast-path.direct-plan oder all. Standard: all"
+        en: "Comma-separated: fast-lane.turn-gate (every fast-lane decision of a turn in ONE request — model yes/no, simple/complex, plan needed, data source, learned query with its values), recall.relevance, memory.significance, fact-check.evidence-judge, canvas.layout (table or bar/line/pie chart for planned rows on the canvas), the older single decisions fast-lane.gate / fast-lane.source / fast-lane.direct-plan, or all. Default: all"
+        de: "Kommagetrennt: fast-lane.turn-gate (alle Schnellspur-Entscheidungen eines Turns in EINER Anfrage — Modell ja/nein, einfach/komplex, Plan nötig, Datenquelle, gelernte Abfrage samt Werten), recall.relevance, memory.significance, fact-check.evidence-judge, canvas.layout (Tabelle oder Balken-/Linien-/Kreisdiagramm für geplante Zeilen auf dem Canvas), die älteren Einzelentscheidungen fast-lane.gate / fast-lane.source / fast-lane.direct-plan oder all. Standard: all"
       required: false
       default: "all"
 

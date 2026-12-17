@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-zip.mjs — stage the built connector into an uploadable ZIP.
+ * build-zip.mjs — stage the built plugin into an uploadable ZIP.
  *
  *     npm run package                      # → out/<id>-<version>.zip
  *
@@ -10,7 +10,7 @@
  * ## Archive layout: FLAT, on purpose
  *
  * The archive root holds `manifest.yaml`, `package.json` and `dist/` directly —
- * no wrapping directory, the same shape the other idaria connectors publish.
+ * no wrapping directory, the same shape the other idaria plugins publish.
  */
 
 import { spawnSync } from 'node:child_process';
@@ -34,7 +34,7 @@ if (!pkg.name || !pkg.version) {
 }
 
 // --- version drift guard ---------------------------------------------------
-// The version lives in two files and the hub reads the MANIFEST, not
+// The version lives in two files and the idaria Hub reads the MANIFEST, not
 // package.json. When they disagree, the published artifact carries a different
 // version than the repository believes it cut — which is how a release ends up
 // unattributable to a commit. Measured drift of exactly this kind is why the
@@ -47,7 +47,7 @@ if (!manifestVersion) {
 if (manifestVersion !== pkg.version) {
   throw new Error(
     `version drift: package.json says ${pkg.version}, manifest.yaml says ${manifestVersion}. ` +
-      'The hub reads the manifest — bump both.',
+      'The idaria Hub reads the manifest — bump both.',
   );
 }
 
@@ -88,7 +88,7 @@ for (const rel of REQUIRED_FILES) {
 // checkouts (`file:../odoo-bot/middleware/...`). Shipping those paths embeds
 // one machine's directory layout in a public artifact, and any host that did
 // run an install against it would fail on a path that exists nowhere but on
-// the machine that cut the release. Every artifact the hub holds today was cut
+// the machine that cut the release. Every artifact the idaria Hub holds today was cut
 // from the monorepo, whose package.json carried no devDependencies at all — so
 // stripping keeps the output matching what has always been published instead
 // of silently changing it on the first release cut from this repo.
